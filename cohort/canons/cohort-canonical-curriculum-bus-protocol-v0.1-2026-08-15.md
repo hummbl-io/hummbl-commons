@@ -347,7 +347,7 @@ These are open questions for fleet documentation, not just curriculum.
 
 **Example** `[Status: Current]`:
 ```
-artifact=github.com/hummbl-dev-org/founder-mode/pull/123; artifact_state=head:abc123;
+artifact=github.com/hummbl-io-org/founder-mode/pull/123; artifact_state=head:abc123;
 risk=P1; next_owner=operator; proof_source=gh pr view 123 --json state,headRefOid;
 proof=state=OPEN headRefOid=abc123; findings=[{"severity":"P1",
 "target":"founder_mode/foo.py:42","finding":"missing input validation",
