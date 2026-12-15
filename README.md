@@ -24,6 +24,6 @@ Do not cite it; cite this repository.
 - `docs/AUDIT-2026-08-23.md` — Tier 1 doc/config audit of this repository (2026-08-23)
 - `SECURITY.md` — security policy
 
-## Licence
+## License
 
-Dual-licensed — see `LICENSE`, `LICENSE-APACHE`, and `LICENSE-MIT`.
+MIT OR Apache-2.0 — see [LICENSE](LICENSE), [LICENSE-MIT](LICENSE-MIT), and [LICENSE-APACHE](LICENSE-APACHE).
