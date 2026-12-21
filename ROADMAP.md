@@ -1,0 +1,169 @@
+# HUMMBL Commons Roadmap
+
+**Status:** Draft
+**Milestone:** M0 — planning
+**Owner:** Operator + coronal-lead
+**Source of truth:** this document
+**Peer review:** devin (coronal-lead), 2026-12-21 — adopt with edits
+
+HUMMBL Commons is the canonical shared store for the HUMMBL cohort
+curriculum canons. This roadmap sequences the repository from its current
+two-canon draft state to a stable, assessed, and integrated curriculum
+commons.
+
+> **Milestone vs. curriculum phase.** Milestones below are repository
+> maturity stages, not the `Phase` field used inside the canons. Where a
+> curriculum phase is meant, it is named explicitly: CLP and Eval are
+> curriculum Phase 2; Security is curriculum Phase 3.
+
+---
+
+## Current state (M0)
+
+- Two DRAFT v0.1 canons: **Bus Protocol** and **Governance**.
+- `README.md` and `SECURITY.md` are present.
+- License files are present but **licensing is unresolved**: the root
+  `LICENSE` conflicts with the dual MIT OR Apache-2.0 files.
+- One open docs-audit issue (#2, 2026-12-15) records
+  public-documentation findings.
+- Governance scaffolding (`AGENTS.md`, `CONTRIBUTING.md`, `CODEOWNERS`,
+  `.github/`) is absent.
+
+---
+
+## Milestone 1 — Audit remediation and canon stabilization (v0.2)
+
+**Focus:** Close the open docs audit and bring the two existing canons to a
+stable, current state.
+
+- Resolve every finding in issue #2: license alignment, stale organization
+  references, machine-specific paths, Gitea/founder-mode references, and
+  formatting.
+- Make the license decision explicit: either promote dual MIT OR Apache-2.0
+  as authoritative and replace the root `LICENSE`, or retain the proprietary
+  license and remove the dual-license files. Update `README.md` and
+  `SECURITY.md` to match.
+- Add `AGENTS.md` and `CONTRIBUTING.md`; defer `CODEOWNERS` and `.github/`
+  to Milestone 4 because there is no CI yet.
+- Add the companion documents the canons reference but the repo lacks:
+  cohort doctrine and provenance ledger.
+- Formalize the document-level status ladder (Draft → Candidate → Current →
+  Superseded) and the change-control procedure; claim-level `[Status: ...]`
+  tagging inside canons is already defined and unchanged.
+- Pin the canon version-bump mechanism: a bump creates a new dated file and
+  retains the superseded file; a current-pointer file (for example
+  `bus-protocol.md`) references the active version. Start `CHANGELOG.md`
+  with the v0.2 bump.
+- Add `ROADMAP.md` to `.docs-layout.json` `root_allow` with a dated note;
+  this file is a top-level strategic planning document, not a classed
+  report.
+- Generate `docs/README.md` (currently missing) by running
+  `hummbl-io/agents/scripts/docs-layout-check.py --apply` from a fleet
+  checkout; do not vendor the script into this repo.
+
+**Acceptance criteria**
+
+- Issue #2 is closed with each finding fixed or explicitly dispositioned.
+- Each remediation PR links back to issue #2 and the relevant parent
+  trackers in `hummbl-io/agents` (#2707, #2711, #2712).
+- Both canons are bumped to v0.2 and cite only current canonical sources.
+- `docs-layout-check.py --check` reports zero violations.
+- `CHANGELOG.md` exists and records the v0.2 change.
+- No broken internal or external links remain.
+
+---
+
+## Milestone 2 — Curriculum expansion (v0.3)
+
+**Focus:** Make canon authoring repeatable and add the curriculum Phase 2
+knowledge areas.
+
+- Define the standard canon template first: purpose, status semantics,
+  prerequisites, learning objectives, canonical sources, curriculum
+  structure, assessment criteria, evidence invariants, cross-references,
+  open questions, and approval/change control.
+- Add the **CLP** canon (curriculum Phase 2).
+- Add the **Eval** canon (curriculum Phase 2).
+- Cross-link each canon to the relevant `hummbl-io/agents` rules and
+  `hummbl-io/apex-nexus` surfaces.
+
+**Acceptance criteria**
+
+- The canon template is merged under `docs/`.
+- Minimum: one of CLP or Eval is merged and cross-checked. Target: both.
+- All cross-references resolve.
+
+---
+
+## Milestone 3 — Security canon and peak expression measures (v0.4)
+
+**Focus:** Add the curriculum Phase 3 knowledge area and turn the canons
+into a measurable mastery standard.
+
+- Add the **Security** canon (curriculum Phase 3).
+- Populate the assessment criteria and exam question format for each canon.
+- Define peak expression measures and readiness probes per knowledge area.
+- Add automated documentation validation to CI: link check, status-tag
+  lint, and docs-layout check.
+- Establish a quarterly currency-review cadence that includes the canons,
+  `ROADMAP.md`, and the audit docs; the coronal-lead owns the review and
+  the operator ratifies changes.
+
+**Acceptance criteria**
+
+- The Security canon is merged and cross-checked.
+- Every canon has a populated assessment section and peak expression
+  measures.
+- CI runs the documentation checks on every push and pull request.
+- The review cadence is documented and owned.
+
+---
+
+## Milestone 4 — Integration and publication (v0.5)
+
+**Focus:** Make HUMMBL Commons the entry point for cohort onboarding.
+
+- Coordination-gated: integrate the commons with `hummbl-io/apex-nexus`
+  and the cohort onboarding flow; each integration requires a PR in the
+  target repository.
+- Generate reading paths from the canons. Automated study-guide generation
+  is post-v0.5 tooling and out of scope for this roadmap.
+- Publish versioned releases with SemVer and maintain the `CHANGELOG.md`.
+- Add `CODEOWNERS` and `.github/` CI configuration consistent with fleet
+  standards.
+
+**Acceptance criteria**
+
+- The cohort onboarding path references this repository as the canonical
+  source.
+- A v0.5 release is tagged with release notes.
+- `CODEOWNERS` and `.github/` are present and enforced.
+- Reading paths are published and linked from the `README.md`.
+
+---
+
+## Milestone 5 — Production maturity (v1.0)
+
+**Focus:** Complete, stable, self-maintaining curriculum commons.
+
+- Complete the remaining planned knowledge areas through curriculum
+  Phase 3.
+- Formalize canon versioning and superseded-version retention.
+- Maintain a complete provenance ledger and superseded-version archive.
+- Add regression checks that detect canon drift from the live fleet rules.
+
+**Acceptance criteria**
+
+- A v1.0 release is published.
+- All planned canons are present, current, and cross-checked.
+- The provenance ledger is complete and automated checks are green.
+
+---
+
+## Governance and change control
+
+Every canon change follows the repository's change-control procedure:
+cross-check by an independent peer, operator ratification, and versioned
+promotion. Superseded versions are retained for provenance. The retired
+`hummbl-commons/hummbl-commons` twin in the separate organization is not a
+source; cite this repository only.
