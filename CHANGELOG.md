@@ -24,9 +24,11 @@ and versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- Bumped both cohort canons to v0.2 with current canonical source references.
-- Replaced retired `founder-mode` and `.claude/rules` paths with current
-  `hummbl-io/agents` paths.
+- Bumped both cohort canons to v0.2: the Bus canon now cites live
+  `hummbl-io/agents` rules, and the Governance canon adds a live-source map
+  while retaining its founder-mode corpus as a labeled historical case study.
+- Labeled retired `founder-mode` and `.claude/rules` references as historical
+  and mapped them to current `hummbl-io/agents` sources.
 - Moved `docs/AUDIT-2026-08-23.md` to `docs/audits/`.
 
 ### Fixed

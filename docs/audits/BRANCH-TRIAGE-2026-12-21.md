@@ -24,4 +24,7 @@ static-site build for HUMMBL Commons:
   (integration and publication).
 - Preferred path: revive it as a separate site repository, or adapt its
   generator and JSON endpoints when publication work begins.
-- The branch remains available for extraction; it is not dead work.
+- **Location:** the branch exists only as a local branch on Anvil
+  (`feat/agy/cloudflare-pages-publishing`); it is not present on the
+  GitHub remote and has no open pull request. Treat it as a local salvage
+  candidate, not as a remote-available branch.

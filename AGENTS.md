@@ -35,10 +35,10 @@ Run the fleet documentation checks from a checkout of
 
 ```bash
 python scripts/docs-layout-check.py --root . --check
-python scripts/docs_header_lint.py .
+python scripts/docs_header_lint.py $(find . -name '*.md' -not -path './docs/README.md')
 ```
 
-CI runs both checks on every push and pull request.
+CI is configured to run both checks on every push and pull request.
 
 ## Conventions
 

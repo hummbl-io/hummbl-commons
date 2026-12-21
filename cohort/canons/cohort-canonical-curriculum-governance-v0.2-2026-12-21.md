@@ -121,6 +121,22 @@ A member who has mastered this knowledge area can:
 - **Supporting** (useful but not critical): ADR-GOV-004 (defense receipts), ADR-GOV-003 (federal evidence), ADR-GOV-007 (medical evidence), ADR-FM-039 (recursive governance), ADR-GOV-002 (runtime-agnostic execution), ADR-GOV-009 (graduation-then-archive), omni-meta-org.md, platform-primitive-taxonomy.md
 - **Superseded/draft** (do not use as canonical source): ADR-002 (provisional forge authority — superseded), DECISION-1750 (draft)
 
+> **Scope note (v0.2).** The source table above is the *historical case-study* set inherited from the archived `founder-mode` corpus. This canon retains those documents as educational artifacts, not as live authority. The live canonical sources for the same topics are:
+
+| Topic | Live source |
+|---|---|
+| Operator authority and decision model | `hummbl-io/agents/rules/operating-model.md` |
+| Independent peer review | `hummbl-io/agents/rules/cross-check-protocol.md` |
+| Agent roster and trust | `hummbl-io/agents/ROSTER.md` and `rules/agent-roster.md` |
+| Machine topology | `hummbl-io/agents/rules/machine-roster.md` |
+| Consensus decision authority (designed-inert) | `hummbl-io/agents/rules/consensus-decision-authority.md` |
+| Claim honesty and evidence | `hummbl-io/agents/rules/claim-honesty-protocol.md` |
+| Commit identity and signing | `hummbl-io/agents/rules/agent-commit-identity.md` |
+| Protected surfaces and destructive-op gates | `hummbl-io/agents/rules/protected-surfaces.md` and `rules/no-destructive-commands.md` |
+| Bus message vocabulary and DECISION doctrine | `hummbl-io/agents/rules/bus-lexicon.md` |
+
+Where this document and the live `hummbl-io/agents` rules disagree, the live rules win.
+
 **Gap analysis:**
 The Governance subagent inventory identified 3 gaps:
 1. Bus protocol spec referenced as `hummbl-io/agents/rules/bus-protocol.md` but not found in scanned paths — this is a Bus protocol curriculum concern, not Governance
@@ -135,7 +151,7 @@ These gaps are references to files in `hummbl-io/agents/rules/` that exist but w
 
 ### Module 1: The Constitution and Protected Invariants
 
-**Status:** Current
+**Status:** Historical case study (source retired; live sources listed in §5)
 **Sources:** GOV-001 (CONSTITUTION.md), GOV-005 (ADR-001), GOV-003 (hummbl.repo.yaml)
 **Learning objectives covered:** 1, 3, 4
 
@@ -270,29 +286,29 @@ The receipt format binds to three transports:
 
 **Trust is earned, not assigned** `[Status: Current]`: Trust is not assigned by model capability. It is earned by demonstrated behavior, audited independently, and recorded with evidence. Each agent's guardrails live in `hummbl-io/agents/rules/<agent>-guardrails.md` as enforceable rules files.
 
-**Trust levels** (from MULTI_AGENT.md) `[Status: Current]`:
+**Trust levels** (from `hummbl-io/agents/ROSTER.md`) `[Status: Current]`:
 
-| Trust level | Meaning | Example agents |
-|---|---|---|
-| OWNER | Full repo — all files, all decisions | claude-code |
-| TRUSTED | Full scope parity with OWNER (informal descriptor: "parity" indicates scope match, not a separate level) | codex, apex |
-| MEDIUM-HIGH | Active engineer, peer-reviewed before merge | devin, opencode |
-| MEDIUM | Bounded scope, no commits or git-pull only | sov, echo, soma |
-| PROBATIONARY | Limited scope, under review | gemini, gemini-cli, agy |
+| Trust level | Meaning |
+|---|---|
+| OWNER | Reuben Bowlby — sole owner and final human authority |
+| TRUSTED | All bus agents. Full-scope agent role, may lead assigned lanes, peer-reviewed before merge/finalization |
+
+> The prior MEDIUM-HIGH, MEDIUM, PROBATIONARY, and PENDING tiers were retired by the 2026-09-15 operator directive. `gemini-cli` is superseded; use `gemini` as the bus identity.
 
 **Role architecture** `[Status: Current]`:
 
 ```
-human (Reuben) — primary operator: strategic direction + authority delegation
+human (Reuben Bowlby) — sole OWNER: strategic direction + authority delegation
    │
-   ├─ claude-code — Steward / CoS: memory, coordination, synthesis
-   │       ⇄ cross-check at every stage
-   ├─ codex — Engineer / Design Partner + Critical Peer: deep code, design, adversarial review
-   │       ⇄ cross-check at every stage
-   └─ apex — Strategic Assessor: pre-action analysis, dispatch-via-PROPOSAL
-              │
-              └─ specialized agents (gemini, sov, echo, soma, devin, opencode, future)
-                 bounded scopes, peer-reviewed by Steward + Engineer on consequential work
+   ├─ codex — TRUSTED engineering, governance, architecture, and critical-review peer
+   ├─ devin — TRUSTED delegated execution + coordination runtime
+   ├─ opencode / pi — TRUSTED engineering and operations specialists
+   ├─ apex / nexus / auditor — TRUSTED assessment and evidence specialists
+   ├─ kai / echo / soma — TRUSTED coordination specialists
+   ├─ gemini — TRUSTED research/docs lane
+   ├─ claude-code — TRUSTED, on-demand quota specialist
+   ├─ agy — TRUSTED, on-demand quota GitOps specialist
+   └─ grok-bot / grok-build — TRUSTED SpaceXAI bus agents
 ```
 
 **Agent onboarding gates** (ADR-FM-022) `[Status: Current]`:
@@ -527,7 +543,7 @@ New agent surfaces must pass 6 gates:
 2. Cross-check by non-author agent (codex or claude-code) per cross-check-protocol.md
 3. Operator ratification
 4. Bus DECISION logged
-5. Promote to `hummbl-commons/cohort/canons/governance.md`
+5. Promote by updating the current-pointer file `cohort/canons/governance.md` to reference the ratified version
 
 **Change control:**
 - Versioned: vX.Y (X = major revision, Y = minor)

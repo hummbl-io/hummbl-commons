@@ -98,17 +98,17 @@ A member who has mastered this knowledge area can:
 
 | Source ID | Document | Establishes | Does not establish | Status |
 |---|---|---|---|---|
-| BUS-001 | `.agents/rules/bus-protocol.md` | TSV format, posting mechanics, valid types, host-tagging rules, canonical bus writer path | What each message type means (see bus-lexicon) | Current |
-| BUS-002 | `.agents/rules/bus-lexicon.md` | Message type purposes, required body content, lane lifecycle vocabulary, review-receipt schema, handoff vocabulary, machine tagging, what NOT to do | TSV format mechanics (see bus-protocol) | Current |
-| BUS-003 | `hummbl-io/agents/rules/bus-lexicon.md` | Authority semantics, DECISION doctrine, security, signing requirements | Message type vocabulary (see bus-lexicon) | Current |
-| BUS-004 | `docs/adr/research/ADR-012-push-pull-loop.md` | Push/pull loop architecture, 2-phase design, 8 signals, 6 decision types, kill switch compliance | Bus format (see bus-protocol) | Current |
-| BUS-005 | `hummbl-io/agents/rules/bus-protocol.md` | Current operational bus topology, canonical host, writer path | Bus authority decisions (see bus-lexicon) | Current |
-| BUS-006 | `hummbl-io/agents/rules/bus-protocol.md` | Current bus host and writer path; historical migration procedures are superseded | Day-to-day posting (see bus-protocol) | Current |
+| BUS-001 | `hummbl-io/agents/rules/bus-protocol.md` | TSV format, posting mechanics, valid types, host-tagging rules, canonical bus writer path | What each message type means (see bus-lexicon) | Current |
+| BUS-002 | `hummbl-io/agents/rules/bus-lexicon.md` | Message type purposes, required body content, lane lifecycle vocabulary, review-receipt schema, handoff vocabulary, machine tagging, what NOT to do | TSV format mechanics (see bus-protocol) | Current |
+| BUS-003 | `hummbl-io/agents/rules/bus-minimalism-protocol.md` | Bus minimalism doctrine, batch compaction, signal hygiene | Message type vocabulary (see bus-lexicon) | Current |
+| BUS-004 | `hummbl-io/agents/rules/bus-env-controls.md` | Environment controls for canonical path enforcement, shadow-bus rejection, production checklist | Day-to-day posting (see bus-protocol) | Current |
 
 **Source classification:**
-- **Canonical** (must reference): BUS-001 through BUS-006 (6 sources)
-- **Supporting** (useful but not critical): BUS_LINT.md (validation tooling), BUS_METRICS.md (monitoring), BUS_RECEIPT_TEMPLATES.md (receipt templates), `.agents/rules/bus-minimalism-protocol.md` (minimalism doctrine — primary source for Module 8), bus-env-controls.md (environment controls), ADR-002/ADR-005 (Telegram integration), ADR-FM-019 (bus auditor)
-- **Superseded/draft** (do not use as canonical source): ADR-FM-017 (superseded — nodezero authority retired), ADR-FM-035 (deferred — bus fabric topology), bus_cells_and_rafts.md (deferred), PROPOSAL-2026-06-18-bus-bridge-post-v2 (draft), push-pull-loop-tech-spec.md (draft), push-pull-loop-prd.md (draft)
+- **Canonical** (must reference): BUS-001 through BUS-004 (4 sources)
+- **Supporting** (useful but not critical): `hummbl-io/agents/docs/adr/ADR-027-bus-protocol-v2-envelope.md` (proposed envelope design), `hummbl-io/agents/docs/adr/ADR-028-bus-signing-v2-nonce.md` (proposed signing upgrade), `hummbl-io/agents/rules/cross-check-protocol.md` (review-gate semantics)
+- **Superseded/draft** (do not use as canonical source): the retired `founder-mode` bus documents (`BUS_PROTOCOL.md`, `ANVIL_BUS_SURFACES.md`, `BUS_MIGRATION_RUNBOOK.md`), ADR-012 (push/pull loop — historical), ADR-FM-017, ADR-FM-035, bus_cells_and_rafts.md, PROPOSAL-2026-06-18-bus-bridge-post-v2, push-pull-loop-tech-spec.md, push-pull-loop-prd.md
+
+> **Scope note (v0.2).** This canon teaches the *current* bus protocol from the live `hummbl-io/agents` rules. Retired `founder-mode` documents appear only as explicitly labeled historical case studies (for example, Module 6) and are not canonical sources.
 
 **Gap analysis:**
 The Bus protocol subagent inventory identified 6 critical gaps:
@@ -136,7 +136,7 @@ curriculum content, not derived from fleet docs]` where gaps exist.
 ### Module 1: TSV Format and Posting Mechanics
 
 **Status:** Current
-**Sources:** BUS-001 (bus-protocol.md), BUS-003 (BUS_PROTOCOL.md)
+**Sources:** BUS-001 (bus-protocol.md)
 **Learning objectives covered:** 1, 4, 6
 
 **Key concepts:**
@@ -166,7 +166,7 @@ Five tab-separated fields. No tabs or newlines inside the message body.
 **Host-tagging** `[Status: Current]`:
 - The `from` field names the AGENT IDENTITY, not the machine/session
 - The message body MUST include `host=<machine>` for agent-originated posts
-- Canonical mesh names: `host=anvil`, `host=delta`, `host=huxley`, `host=slate`, `host=nodezero`
+- Canonical mesh names: `host=anvil`, `host=delta`, `host=slate`, `host=hummbl-vps`, `host=beachhead`, `host=unknown`
 - The host tag identifies EXECUTION ORIGIN, never transport or bus authority
 - On Delta, set `BUS_ORIGIN_MACHINE=delta` and let the writer inject the tag before signing
 
@@ -239,14 +239,14 @@ Five tab-separated fields. No tabs or newlines inside the message body.
 **What NOT to do** `[Status: Current]`:
 - Do NOT close a lane with `COMPLETE`, `DECISION`, `MILESTONE`, or `HANDOFF` — use `WIP_END`
 - Do NOT use parenthetical sender identities — use bare canonical only
-- Do NOT post `DECISION` from agents by default — operator-only. Exception: steward-proxy DECISION granted to `claude-code`, `devin`, `opencode` (narrowly delegated, operator-ratified, auditable, never self-approved)
+- Do NOT post `DECISION` from agents — it is operator-only and key-gated. A multi-agent binding decision, when that path is active, is posted as `CONSENSUS_DECISION` under `hummbl-io/agents/rules/consensus-decision-authority.md`; that rule is currently designed-inert and is not a live consensus path.
 - Do NOT open a lane informally (mentioned in STATUS without `WIP_START`)
 - Do NOT append via echo/printf/tee/text editor — use the canonical bus writer
 - Do NOT use UTC-non-Z timestamps
 
 **Self-check questions:**
 1. What is the SOLE lane closure verb? Why is it important that only one verb closes lanes?
-2. Who can post `DECISION`? What is the steward-proxy exception, and which agents have it?
+2. Who can post `DECISION`? Why is it operator-only, and what is the status of the `CONSENSUS_DECISION` path?
 3. Who can post `DIRECTIVE`? Why is this human-only?
 4. Given a scenario ("an agent wants to close a lane"), identify the correct message type and the required body content.
 
@@ -405,8 +405,8 @@ proof=state=OPEN headRefOid=abc123; findings=[{"severity":"P1",
 
 ### Module 6: Push/Pull Loop Architecture
 
-**Status:** Current
-**Sources:** BUS-004 (ADR-012)
+**Status:** Historical case study (source retired; pattern retained for education)
+**Sources:** ADR-012 (historical `founder-mode` source; not a live canonical source)
 **Learning objectives covered:** 8
 
 **Key concepts:**
@@ -461,7 +461,7 @@ proof=state=OPEN headRefOid=abc123; findings=[{"severity":"P1",
 ### Module 7: Bus Coordination Patterns
 
 **Status:** Candidate (framework synthesis) — individual patterns are documented in fleet docs; the synthesis as a "coordination patterns" framework is original curriculum content
-**Sources:** BUS-001, BUS-002, BUS-004 (synthesized)
+**Sources:** BUS-001, BUS-002 (synthesized)
 **Learning objectives covered:** 2, 3
 
 **Key concepts:**
@@ -603,7 +603,7 @@ Used when an agent has 3+ related decisions. One bus post, not 3+. See bus-lexic
 
 **Depends on:** Governance (co-prerequisite — DECISION messages require Governance authority semantics)
 **Depended on by:** CLP, Eval, Agents, Infrastructure, Cost, Epistemics, Output (all use the bus for coordination)
-**Related fleet docs:** bus-protocol.md, bus-lexicon.md, BUS_PROTOCOL.md, ADR-012, ANVIL_BUS_SURFACES.md, BUS_MIGRATION_RUNBOOK.md
+**Related fleet docs:** `hummbl-io/agents/rules/bus-protocol.md`, `hummbl-io/agents/rules/bus-lexicon.md`, `hummbl-io/agents/rules/bus-minimalism-protocol.md`, `hummbl-io/agents/rules/bus-env-controls.md`, `hummbl-io/agents/rules/consensus-decision-authority.md` (designed-inert)
 **Related curricula:** Governance (Phase 1 — shares the authority semantics for DECISION/DIRECTIVE messages)
 
 ---
@@ -629,7 +629,7 @@ Used when an agent has 3+ related decisions. One bus post, not 3+. See bus-lexic
 2. Cross-check by non-author agent (codex or claude-code) per cross-check-protocol.md
 3. Operator ratification
 4. Bus DECISION logged
-5. Promote to `hummbl-commons/cohort/canons/bus-protocol.md`
+5. Promote by updating the current-pointer file `cohort/canons/bus-protocol.md` to reference the ratified version
 
 **Change control:**
 - Versioned: vX.Y (X = major revision, Y = minor)
@@ -651,5 +651,6 @@ Used when an agent has 3+ related decisions. One bus post, not 3+. See bus-lexic
 - `cohort-canonical-curriculum-governance-v0.2-2026-12-21.md` — co-prerequisite curriculum
 - `hummbl-io/agents/rules/bus-protocol.md` — canonical source BUS-001
 - `hummbl-io/agents/rules/bus-lexicon.md` — canonical source BUS-002
-- `hummbl-io/agents/rules/bus-lexicon.md` — canonical source BUS-003
-- `docs/adr/research/ADR-012-push-pull-loop.md` — canonical source BUS-004
+- `hummbl-io/agents/rules/bus-minimalism-protocol.md` — canonical source BUS-003
+- `hummbl-io/agents/rules/bus-env-controls.md` — canonical source BUS-004
+- ADR-012 (`founder-mode`, historical) — historical case study for Module 6

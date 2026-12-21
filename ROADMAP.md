@@ -22,7 +22,9 @@ commons.
 ## Current state (M0)
 
 - Two current DRAFT v0.2 canons: **Bus Protocol** and **Governance**.
-  The v0.1 files are retained as superseded provenance.
+  The Bus canon cites live `hummbl-io/agents` rules; the Governance canon
+  retains its founder-mode corpus as a labeled historical case study with a
+  live-source map. The v0.1 files are retained as superseded provenance.
 - `README.md`, `SECURITY.md`, `ROADMAP.md`, and `CHANGELOG.md` are present.
 - Licensing is **resolved**: the root `LICENSE` points to the dual
   MIT OR Apache-2.0 license files (PR #4, 2026-12-17).
@@ -184,3 +186,13 @@ source; cite this repository only.
   and a docs CI workflow added; `CHANGELOG.md` started at 0.2.0;
   `docs/README.md` generated; the 2026-08-23 audit moved to `docs/audits/`;
   and the static-site branch triage recorded.
+- **2026-12-21** — Independent peer review (devin) rejected the first head.
+  Remediation: Bus source table consolidated to four live
+  `hummbl-io/agents` rules; Module 6 marked a historical case study;
+  Governance canon gained a live-source map and an explicit
+  historical-case-study scope note; the trust table was updated to the
+  current all-TRUSTED roster; the DECISION doctrine was corrected to
+  operator-only with the consensus path marked designed-inert; the host
+  list was updated; the branch-triage note now records the branch's
+  local-only location; and the header-lint instructions now exclude the
+  generated `docs/README.md` index.

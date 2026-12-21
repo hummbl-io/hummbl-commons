@@ -26,7 +26,7 @@ Do not cite it; cite this repository.
 ## Contents
 
 - `cohort/canons/cohort-canonical-curriculum-bus-protocol-v0.2-2026-12-21.md` — Bus Protocol canon (v0.2, DRAFT, 2026-12-21)
-- `cohort/canons/cohort-canonical-curriculum-governance-v0.2-2026-12-21.md` — Governance canon (v0.2, DRAFT, 2026-12-21)
+- `cohort/canons/cohort-canonical-curriculum-governance-v0.2-2026-12-21.md` — Governance canon (v0.2, DRAFT, 2026-12-21; founder-mode corpus retained as a labeled historical case study with a live-source map)
 - `ROADMAP.md` — repository roadmap from M0 to v1.0
 - `docs/README.md` — documentation index
 - `docs/audits/AUDIT-2026-08-23.md` — Tier 1 doc/config audit of this repository (2026-08-23)

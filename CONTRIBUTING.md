@@ -17,7 +17,7 @@ Thanks for helping improve the HUMMBL cohort curriculum canons.
 
    ```bash
    python scripts/docs-layout-check.py --root . --check
-   python scripts/docs_header_lint.py .
+   python scripts/docs_header_lint.py $(find . -name '*.md' -not -path './docs/README.md')
    ```
 
 4. Open a pull request with a clear description and link any related issues.
