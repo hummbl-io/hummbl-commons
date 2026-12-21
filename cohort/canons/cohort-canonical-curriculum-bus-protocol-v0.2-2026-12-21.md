@@ -25,7 +25,7 @@ protocol: the objective standard against which exam mastery is tested.
 - Host-tagging and identity hygiene
 - Review-receipt schema
 - Cross-session handoff vocabulary
-- Push/pull loop architecture
+- Push/pull loop architecture (historical case study)
 - Bus minimalism protocol
 - Bus coordination patterns
 - Receipt body expectations
