@@ -8,7 +8,7 @@
 **Phase:** 1 (Foundation)
 **Prerequisites:** None — this is a foundational knowledge area
 **Source of record:** this document
-**Companion to:** cohort-doctrine-v0.2-2026-08-15.md, cohort-provenance-ledger-2026-08-15.md
+**Companion to:** cohort-doctrine-v0.2-2026-08-15.md, cohort-provenance-ledger-2026-08-15.md (both planned; not yet present in this repository)
 
 ---
 
@@ -80,12 +80,12 @@ the peer-review consensus process from first principles.
 
 A member who has mastered this knowledge area can:
 
-1. **State all 8 protected invariants** from memory and explain why each is protected `[Status: Current]`
+1. **State all 8 protected invariants** from memory and explain why each is protected `[Status: Historical case study]`
 2. **Trace the authority chain** for any given change: who must approve, what receipt is required, what ADR is needed `[Status: Current]`
-3. **Identify receipt-triggering changes** correctly — given a proposed change, determine whether it requires a KRINEIA receipt `[Status: Current]`
-4. **Reproduce the amendment process** — explain the full path from proposal to ratified constitutional amendment `[Status: Current]`
+3. **Identify receipt-triggering changes** correctly — given a proposed change, determine whether it requires a KRINEIA receipt `[Status: Historical case study]`
+4. **Reproduce the amendment process** — explain the full path from proposal to ratified constitutional amendment `[Status: Historical case study]`
 5. **Explain the trust hierarchy** — name the trust levels, which agents hold which, and how trust is earned (not assigned by capability) `[Status: Current]`
-6. **Reproduce the agent onboarding gates** — list the 6 gates in order and explain what each prevents `[Status: Current]`
+6. **Reproduce the agent onboarding gates** — list the 6 gates in order and explain what each prevents `[Status: Historical case study]`
 7. **Analyze the fleet peer-review consensus model as a historical case study** — explain the 2-axis matrix, the 7 core principles, and how the live cross-check protocol supersedes it `[Status: Historical case study]`
 8. **Explain the governance topology as a historical case study** — what the 30 surfaces, 12 domains, and ~80 lanes were, and how drift was managed `[Status: Historical case study]`
 9. **Analyze the operator-team improvement loop as a historical case study** — the 3 loops (daily, session, weekly), the 5 admission gates, and the anti-patterns `[Status: Historical case study]`
@@ -575,20 +575,20 @@ New agent surfaces must pass 6 gates:
 - Every change requires cross-check + operator ratification
 - Superseded versions retained for provenance
 
-**Currency review:** When any referenced ADR is superseded, or when the constitution is amended, or at the quarterly topology review.
+**Currency review:** When any live `hummbl-io/agents` rule cited in §5 changes, when a historical case-study source is superseded, or at the quarterly topology review.
 
 ---
 
 ## See also
 
-- `cohort-doctrine-v0.2-2026-08-15.md` — the doctrine (defines the exam, seminar, dosage, measurement, output)
-- `cohort-primitives-and-lexicon-v1.0-2026-08-15.md` — the controlled lexicon
-- `cohort-provenance-ledger-2026-08-15.md` — claim provenance
-- `cohort-canonical-curriculum-template-2026-08-15.md` — the template this curriculum instantiates
-- `CONSTITUTION.md` — the binding repo law (canonical source GOV-001)
-- `KRINEIA.md` — the receipt manifest (canonical source GOV-002)
-- `MULTI_AGENT.md` — multi-agent coordination and governance (canonical source GOV-006)
-- `ADR-GOV-008` — fleet peer-review consensus (canonical source GOV-009)
-- `ADR-FM-022` — agent onboarding gates (canonical source GOV-010)
-- `ADR-FM-029` — governance topology canon (canonical source GOV-008)
-- `operator-team-improvement-loop-v0.1.md` — operator improvement loop (canonical source GOV-011)
+- `cohort-doctrine-v0.2-2026-08-15.md` — the doctrine (defines the exam, seminar, dosage, measurement, output) (planned; not yet present)
+- `cohort-primitives-and-lexicon-v1.0-2026-08-15.md` — the controlled lexicon (planned; not yet present)
+- `cohort-provenance-ledger-2026-08-15.md` — claim provenance (planned; not yet present)
+- `cohort-canonical-curriculum-template-2026-08-15.md` — the template this curriculum instantiates (planned; not yet present)
+- `CONSTITUTION.md` — the binding repo law (historical case-study source GOV-001)
+- `KRINEIA.md` — the receipt manifest (historical case-study source GOV-002)
+- `MULTI_AGENT.md` — multi-agent coordination and governance (historical case-study source GOV-006)
+- `ADR-GOV-008` — fleet peer-review consensus (historical case-study source GOV-009)
+- `ADR-FM-022` — agent onboarding gates (historical case-study source GOV-010)
+- `ADR-FM-029` — governance topology canon (historical case-study source GOV-008)
+- `operator-team-improvement-loop-v0.1.md` — operator improvement loop (historical case-study source GOV-011)

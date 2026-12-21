@@ -56,5 +56,7 @@ CI is configured to run both checks on every push and pull request.
 - The retired `hummbl-commons/hummbl-commons` twin in the separate
   `hummbl-commons` organization is not a source. Cite this repository only.
 - Do not add runtime dependencies or executable code; this repository follows
-  the repo-as-database posture.
+  the repo-as-database posture. Scoped exception: the vendored doc-check
+  scripts under `scripts/` are executable maintenance tooling kept in sync
+  with `hummbl-io/agents`; do not fork their logic here.
 - Do not commit secrets, credentials, or session state.

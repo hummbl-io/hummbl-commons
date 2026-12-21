@@ -8,7 +8,7 @@
 **Phase:** 1 (Foundation)
 **Prerequisites:** None — this is a foundational knowledge area (co-prerequisite with Governance)
 **Source of record:** this document
-**Companion to:** cohort-doctrine-v0.2-2026-08-15.md, cohort-provenance-ledger-2026-08-15.md
+**Companion to:** cohort-doctrine-v0.2-2026-08-15.md, cohort-provenance-ledger-2026-08-15.md (both planned; not yet present in this repository)
 
 ---
 
@@ -76,8 +76,8 @@ type has no meaning without Governance's authority structure.
 **Mastery standard:** A member who has mastered Bus protocol can post a
 correctly-formatted bus message from memory, trace a lane lifecycle from
 WIP_START to WIP_END, identify identity-hygiene violations, reproduce
-the review-receipt schema, and explain the push/pull loop architecture
-from first principles.
+the review-receipt schema, and analyze the push/pull loop as a
+historical case study.
 
 A member who has mastered this knowledge area can:
 
@@ -535,7 +535,7 @@ Used when an agent has 3+ related decisions. One bus post, not 3+. See bus-lexic
 ### Module 8: Bus Minimalism
 
 **Status:** Current
-**Sources:** `.agents/rules/bus-minimalism-protocol.md` (supporting)
+**Sources:** `hummbl-io/agents/rules/bus-minimalism-protocol.md` (supporting)
 **Learning objectives covered:** 10
 
 **Key concepts:**
@@ -563,7 +563,7 @@ Used when an agent has 3+ related decisions. One bus post, not 3+. See bus-lexic
 - Module 3 (Lane lifecycle) defines how work is structured on the bus
 - Module 4 (Review-receipt) defines how reviews are evidenced
 - Module 5 (Handoff) defines how work transitions between sessions
-- Module 6 (Push/pull) defines how the bus is monitored automatically
+- Module 6 (Push/pull) is a historical case study of automated bus monitoring; it is retained for education, not as live doctrine
 - Module 7 (Coordination patterns) synthesizes the above into reusable patterns
 - Module 8 (Minimalism) is the governance principle that constrains all of the above
 
@@ -574,7 +574,7 @@ Used when an agent has 3+ related decisions. One bus post, not 3+. See bus-lexic
 **Exam format for this knowledge area:**
 - **Problem set**: Given a real fleet coordination scenario (e.g., "Agent A needs to propose a change, get it reviewed by Agent B, hand off to Agent C, and close the lane"), write the complete sequence of bus messages with correct format, types, and body content.
 - **Oral defense**: Present the message sequence to 3+ agents from different providers/runtimes. Defend each message type choice and body content.
-- **Reproduction requirement**: Reproduce the TSV format, the review-receipt schema (8 fields), and the lane lifecycle from memory. Reproduce the push/pull loop architecture from first principles.
+- **Reproduction requirement**: Reproduce the TSV format, the review-receipt schema (8 fields), and the lane lifecycle from memory. Analyze the push/pull loop as a historical case study, not as live doctrine.
 - **Internalization requirement**: Explain why raw echo is forbidden (the flock-based mutual exclusion) without referencing bus-protocol.md. Explain why WIP_END is the sole closure verb without referencing bus-lexicon.md.
 - **Reliability call**: Give a reliability call on your own message sequence — where are you uncertain? What would you do differently?
 

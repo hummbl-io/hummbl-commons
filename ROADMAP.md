@@ -200,7 +200,7 @@ source; cite this repository only.
   generated `docs/README.md` index.
 - **2026-12-21** — Vendored `docs-layout-check.py` and
   `docs_header_lint.py` from `hummbl-io/agents` so the docs workflow is
-  self-contained and does not clone a private repository; added
+  self-contained and does not clone a foreign repository; added
   least-privilege workflow permissions and a `.gitignore` for Python
   bytecode.
 - **2026-12-21** — Finished the historical-case-study sweep: added the

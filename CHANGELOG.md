@@ -31,6 +31,10 @@ and versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
   and mapped them to current `hummbl-io/agents` sources.
 - Swept the Bus and Governance module bodies so historical-case-study modules
   no longer carry inline `[Status: Current]` tags.
+- Reconciled the exam-facing mastery standard and reproduction requirement with
+  the historical-case-study status.
+- Added a scoped exception to the repo-as-database boundary for the vendored
+  doc-check scripts.
 - Removed the internal bus file path from the public Bus canon.
 - Moved `docs/AUDIT-2026-08-23.md` to `docs/audits/`.
 
