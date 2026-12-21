@@ -17,7 +17,7 @@ and versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 - `ROADMAP.md` with five milestones from audit remediation to v1.0.
 - `.docs-layout.json` placing `ROADMAP.md` in `root_allow`.
 - `AGENTS.md`, `CONTRIBUTING.md`, and `CODEOWNERS`.
-- `.github/workflows/docs.yml` running the fleet docs layout and header checks.
+- `.github/workflows/docs.yml` running the vendored docs layout and header checks.
 - `docs/README.md` documentation index.
 - Current-pointer files for the Bus Protocol and Governance canons.
 - Branch triage note for `feat/agy/cloudflare-pages-publishing`.

@@ -30,8 +30,7 @@ cd hummbl-commons
 
 ## Testing
 
-Run the fleet documentation checks from a checkout of
-[`hummbl-io/agents`](https://github.com/hummbl-io/agents):
+Run the repository's vendored documentation checks:
 
 ```bash
 python scripts/docs-layout-check.py --root . --check

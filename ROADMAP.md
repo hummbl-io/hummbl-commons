@@ -65,8 +65,9 @@ stable, current state.
   this file is a top-level strategic planning document, not a classed
   report.
 - Generate `docs/README.md` (currently missing) by running
-  `hummbl-io/agents/scripts/docs-layout-check.py --apply` from a fleet
-  checkout; do not vendor the script into this repo.
+  `scripts/docs-layout-check.py --apply` from the repository root; the
+  stdlib checker scripts are vendored from `hummbl-io/agents` for CI
+  portability and kept in sync with upstream.
 
 **Acceptance criteria**
 

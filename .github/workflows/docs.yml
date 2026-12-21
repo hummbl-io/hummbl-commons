@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   docs:
     runs-on: ubuntu-latest
@@ -13,11 +16,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Clone fleet documentation scripts
-        run: git clone --depth 1 https://github.com/hummbl-io/agents.git /tmp/agents
       - name: Docs layout check
-        run: python /tmp/agents/scripts/docs-layout-check.py --root . --check
+        run: python scripts/docs-layout-check.py --root . --check
       - name: Docs header lint
         run: |
           find . -name '*.md' -not -path './docs/README.md' -print0 \
-            | xargs -0 python /tmp/agents/scripts/docs_header_lint.py
+            | xargs -0 python scripts/docs_header_lint.py

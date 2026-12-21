@@ -13,7 +13,7 @@ Thanks for helping improve the HUMMBL cohort curriculum canons.
 1. Fork or branch from `main` using the `docs/<agent>/<short-desc>` naming
    convention.
 2. Make your change in Markdown.
-3. Run the documentation checks from a checkout of `hummbl-io/agents`:
+3. Run the repository's vendored documentation checks:
 
    ```bash
    python scripts/docs-layout-check.py --root . --check
