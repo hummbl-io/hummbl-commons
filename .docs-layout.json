@@ -1,0 +1,6 @@
+{
+  "schema": "hummbl.docs-layout.v1",
+  "note": "Per-repo overrides for scripts/docs-layout-check.py. root_allow lists canonical root documents this repo keeps at the top level on purpose. ROADMAP.md is a top-level strategic planning document, not a classed report.",
+  "root_allow": ["ROADMAP.md"],
+  "exempt_dirs": []
+}
