@@ -356,7 +356,9 @@ New agent surfaces must pass 6 gates:
 
 > This module teaches the retired consensus design as a case study. The live
 > peer-review machinery is the cross-check protocol; where the two disagree,
-> the cross-check protocol wins.
+> the cross-check protocol wins. The trust-tier and model-tier language in
+> this module reflects the retired founder-mode era; the live roster is
+> all-TRUSTED and model-tier gating is retired.
 **Learning objectives covered:** 7
 
 **Key concepts:**
