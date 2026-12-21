@@ -1,9 +1,10 @@
 # Cohort Canonical Curriculum: Bus Protocol
 
-**Status:** DRAFT
+**Status:** Superseded
 **Version:** v0.1
 **Date:** 2026-08-15
-**Author:** devin (Anvil)
+**Owner:** devin (Anvil)
+**Superseded-by:** cohort-canonical-curriculum-bus-protocol-v0.2-2026-12-21.md
 **Knowledge area:** Bus protocol
 **Phase:** 1 (Foundation)
 **Prerequisites:** None — this is a foundational knowledge area (co-prerequisite with Governance)

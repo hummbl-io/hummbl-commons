@@ -1,0 +1,58 @@
+---
+owner: operator
+date: 2026-12-21
+status: active
+---
+
+# AGENTS.md — hummbl-commons
+
+## Project
+
+**hummbl-commons** — the canonical HUMMBL Commons repository: the shared,
+authoritative store for the HUMMBL cohort curriculum canons.
+
+## Scope
+
+- In scope: cohort canons, curriculum templates, documentation, governance
+  scaffolding, and repository maintenance.
+- Out of scope: runtime code, secrets, session state, and unrelated fleet
+  infrastructure.
+
+## Setup
+
+This is a documentation-only repository. Clone it and edit Markdown; there is
+no install step and no runtime dependency.
+
+```bash
+git clone https://github.com/hummbl-io/hummbl-commons.git
+cd hummbl-commons
+```
+
+## Testing
+
+Run the fleet documentation checks from a checkout of
+[`hummbl-io/agents`](https://github.com/hummbl-io/agents):
+
+```bash
+python scripts/docs-layout-check.py --root . --check
+python scripts/docs_header_lint.py .
+```
+
+CI runs both checks on every push and pull request.
+
+## Conventions
+
+- Branches: `docs/<agent>/<short-desc>` (for example,
+  `docs/opencode/commons-roadmap`).
+- Commits: Conventional Commits (`docs:`, `feat:`, `fix:`, `chore:`).
+- Canon changes require cross-check by an independent peer and operator
+  ratification before merge.
+- Superseded canon versions are retained for provenance; do not delete them.
+
+## Boundaries
+
+- The retired `hummbl-commons/hummbl-commons` twin in the separate
+  `hummbl-commons` organization is not a source. Cite this repository only.
+- Do not add runtime dependencies or executable code; this repository follows
+  the repo-as-database posture.
+- Do not commit secrets, credentials, or session state.

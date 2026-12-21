@@ -1,6 +1,7 @@
 # HUMMBL Commons Roadmap
 
 **Status:** Draft
+**Date:** 2026-12-21
 **Milestone:** M0 — planning
 **Owner:** Operator + coronal-lead
 **Source of truth:** this document
@@ -20,15 +21,20 @@ commons.
 
 ## Current state (M0)
 
-- Two DRAFT v0.1 canons: **Bus Protocol** and **Governance**.
-- `README.md` and `SECURITY.md` are present.
+- Two current DRAFT v0.2 canons: **Bus Protocol** and **Governance**.
+  The v0.1 files are retained as superseded provenance.
+- `README.md`, `SECURITY.md`, `ROADMAP.md`, and `CHANGELOG.md` are present.
 - Licensing is **resolved**: the root `LICENSE` points to the dual
   MIT OR Apache-2.0 license files (PR #4, 2026-12-17).
-- One open docs-audit issue (#2, 2026-12-15) records
-  public-documentation findings; its license finding is already
-  resolved by PR #4.
-- Governance scaffolding (`AGENTS.md`, `CONTRIBUTING.md`, `CODEOWNERS`,
-  `.github/`) is absent.
+- Governance scaffolding is present: `AGENTS.md`, `CONTRIBUTING.md`,
+  `CODEOWNERS`, and a docs CI workflow.
+- The docs layout check reports zero violations, and `docs/README.md`
+  is generated.
+- One open docs-audit issue (#2, 2026-12-15) remains; its license finding
+  is already resolved by PR #4, and the remaining findings are addressed
+  in the current remediation branch.
+- A branch triage note records the `feat/agy/cloudflare-pages-publishing`
+  static-site branch as a Milestone 4 salvage candidate.
 
 ---
 
@@ -167,3 +173,14 @@ cross-check by an independent peer, operator ratification, and versioned
 promotion. Superseded versions are retained for provenance. The retired
 `hummbl-commons/hummbl-commons` twin in the separate organization is not a
 source; cite this repository only.
+
+---
+
+## Progress log
+
+- **2026-12-21** — Milestone 1 remediation branch opened: both canons bumped
+  to v0.2 with current canonical source references; v0.1 files marked
+  superseded with pointers; `AGENTS.md`, `CONTRIBUTING.md`, `CODEOWNERS`,
+  and a docs CI workflow added; `CHANGELOG.md` started at 0.2.0;
+  `docs/README.md` generated; the 2026-08-23 audit moved to `docs/audits/`;
+  and the static-site branch triage recorded.
