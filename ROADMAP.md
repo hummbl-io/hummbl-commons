@@ -50,13 +50,14 @@ stable, current state.
   formatting. The license finding is already resolved by PR #4 and needs
   no further action beyond keeping `README.md` and `SECURITY.md` aligned
   with the dual MIT OR Apache-2.0 ruling.
-- Add `AGENTS.md` and `CONTRIBUTING.md`; defer `CODEOWNERS` and `.github/`
-  to Milestone 4 because there is no CI yet.
+- Add `AGENTS.md` and `CONTRIBUTING.md`; keep `CODEOWNERS` and the
+  `.github/` docs workflow in sync as CI grows.
 - Add the companion documents the canons reference but the repo lacks:
   cohort doctrine and provenance ledger.
 - Formalize the document-level status ladder (Draft → Candidate → Current →
-  Superseded) and the change-control procedure; claim-level `[Status: ...]`
-  tagging inside canons is already defined and unchanged.
+  Superseded → Historical case study) and the change-control procedure;
+  claim-level `[Status: ...]` tagging inside canons is already defined and
+  extended with the Historical case study status.
 - Pin the canon version-bump mechanism: a bump creates a new dated file and
   retains the superseded file; a current-pointer file (for example
   `bus-protocol.md`) references the active version. Start `CHANGELOG.md`
@@ -64,7 +65,7 @@ stable, current state.
 - Add `ROADMAP.md` to `.docs-layout.json` `root_allow` with a dated note;
   this file is a top-level strategic planning document, not a classed
   report.
-- Generate `docs/README.md` (currently missing) by running
+- Regenerate `docs/README.md` after documentation changes by running
   `scripts/docs-layout-check.py --apply` from the repository root; the
   stdlib checker scripts are vendored from `hummbl-io/agents` for CI
   portability and kept in sync with upstream.

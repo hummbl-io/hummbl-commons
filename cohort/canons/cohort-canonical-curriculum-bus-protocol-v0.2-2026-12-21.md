@@ -48,7 +48,16 @@ Governance has no authority semantics.
 
 ## 2. Status semantics
 
-Every claim is tagged: `[Status: Current]`, `[Status: Candidate]`, etc.
+Every claim is tagged with one of six statuses:
+
+- **Current:** Already implemented in the fleet (cite the implementing rule or ADR)
+- **Legacy:** Inherited from a source domain without modification
+- **Candidate:** Proposed but not yet validated
+- **External:** Attributed to a third-party source (cite the source)
+- **Unresolved:** Available evidence cannot support the claim
+- **Historical case study:** Retained for education from a retired source; not live doctrine
+
+Claims are tagged inline: `[Status: Current]`, `[Status: Candidate]`, `[Status: Historical case study]`, etc.
 
 ---
 
@@ -79,7 +88,7 @@ A member who has mastered this knowledge area can:
 5. **Reproduce the review-receipt schema** — the 8 required fields for review-gate messages `[Status: Current]`
 6. **Explain the host-tagging convention** — why `host=<machine>` is in the body, not the `from` field `[Status: Current]`
 7. **Reproduce the cross-session handoff vocabulary** — the 3-step handoff process `[Status: Current]`
-8. **Explain the push/pull loop** — the 2-phase architecture, the 8 signals, the 6 decision types `[Status: Current]`
+8. **Explain the push/pull loop as a historical case study** — the 2-phase architecture, the 8 signals, and the 6 decision types from the retired ADR-012 design `[Status: Historical case study]`
 9. **Identify what NOT to do** — the common bus protocol violations and why each is forbidden `[Status: Current]`
 10. **Explain bus minimalism** — why batching, compression, and metrics targets matter `[Status: Current]`
 
@@ -141,7 +150,7 @@ curriculum content, not derived from fleet docs]` where gaps exist.
 
 **Key concepts:**
 
-**The authoritative bus** `[Status: Current]`: The append-only bus is hosted on `hummbl-vps` at `/opt/hummbl-governance/_state/coordination/messages.tsv`. Anvil maintains an authenticated bridge and read-only mirror.
+**The authoritative bus** `[Status: Current]`: The append-only bus is hosted on `hummbl-vps`; the canonical file path and writer invocation are defined in `hummbl-io/agents/rules/bus-protocol.md`. Anvil maintains an authenticated bridge and read-only mirror.
 
 **TSV format** `[Status: Current]`:
 ```
@@ -411,15 +420,15 @@ proof=state=OPEN headRefOid=abc123; findings=[{"severity":"P1",
 
 **Key concepts:**
 
-**The problem** `[Status: Current]`: The fleet has a coordination bus, health probes, kill switches, circuit breakers, and a cognitive ledger — but no continuously-running process that watches all of these and decides when to act. Every action requires a human to initiate.
+**The problem** `[Status: Historical case study]`: The fleet has a coordination bus, health probes, kill switches, circuit breakers, and a cognitive ledger — but no continuously-running process that watches all of these and decides when to act. Every action requires a human to initiate.
 
-**The solution: 2-phase push/pull loop** `[Status: Current]`:
+**The solution: 2-phase push/pull loop** `[Status: Historical case study]`:
 
 **Phase 1 (Push)**: A deterministic, stdlib-only signal collection pass that reads local state (bus, git, health, cost, PR status, ledger intent) and produces a compact `PushSignal` struct. No LLM calls. No external API calls. Completes in <500ms.
 
 **Phase 2 (Pull)**: Triggered only when `PushSignal.has_meaningful_change()` returns True. Invokes the LLM API with a compact context payload. Produces a `PullDecision` struct with an `action_type`. Respects a per-hour call budget cap.
 
-**8 push signals** `[Status: Current]`:
+**8 push signals** `[Status: Historical case study]`:
 
 | Signal | Source | Meaningful condition |
 |---|---|---|
@@ -432,7 +441,7 @@ proof=state=OPEN headRefOid=abc123; findings=[{"severity":"P1",
 | `intent_stale` | intent.md | Intent last updated >6 hours ago during active hours |
 | `ledger_unresolved` | cognition.query | Any ledger entry with `status: unresolved` and `priority: high` |
 
-**6 pull decision types** `[Status: Current]`:
+**6 pull decision types** `[Status: Historical case study]`:
 
 | Decision type | Meaning | Requires human ACK? |
 |---|---|---|
@@ -443,18 +452,18 @@ proof=state=OPEN headRefOid=abc123; findings=[{"severity":"P1",
 | `alert_human` | Send Signal/Telegram message to operator | No (time-sensitive) |
 | `update_intent` | Write new intent to intent.md | No |
 
-**Kill switch compliance** `[Status: Current]`:
+**Kill switch compliance** `[Status: Historical case study]`:
 - Loop checks kill switch on every tick (before push and before pull)
 - `HALT_ALL` stops both phases
 - `HALT_NONCRITICAL` stops pull phase only (push continues for observability)
 
-**Why not always-on LLM polling?** `[Status: Current]`: At 3-minute intervals, always-on polling is 20 calls/hour, 480 calls/day. At ~$0.15/call, that's $72/day just for the loop. Budget-catastrophic. The push/pull design fires the LLM only when signals change.
+**Why not always-on LLM polling?** `[Status: Historical case study]`: At 3-minute intervals, always-on polling is 20 calls/hour, 480 calls/day. At ~$0.15/call, that's $72/day just for the loop. Budget-catastrophic. The push/pull design fires the LLM only when signals change.
 
 **Self-check questions:**
-1. Explain the 2-phase architecture. Why is push stdlib-only?
-2. List the 8 push signals. For each, explain what condition triggers a pull.
-3. List the 6 pull decision types. Which require human ACK?
-4. How does the kill switch interact with the loop? What does HALT_NONCRITICAL do?
+1. Explain the 2-phase architecture as a historical design. Why is push stdlib-only?
+2. List the 8 push signals from the retired design. For each, explain what condition would have triggered a pull.
+3. List the 6 pull decision types from the retired design. Which required human ACK?
+4. How did the kill switch interact with the loop? What did HALT_NONCRITICAL do?
 
 ---
 
@@ -644,10 +653,10 @@ Used when an agent has 3+ related decisions. One bus post, not 3+. See bus-lexic
 
 ## See also
 
-- `cohort-doctrine-v0.2-2026-08-15.md` — the doctrine
-- `cohort-primitives-and-lexicon-v1.0-2026-08-15.md` — the controlled lexicon
-- `cohort-provenance-ledger-2026-08-15.md` — claim provenance
-- `cohort-canonical-curriculum-template-2026-08-15.md` — the template this curriculum instantiates
+- `cohort-doctrine-v0.2-2026-08-15.md` — the doctrine (planned; not yet present)
+- `cohort-primitives-and-lexicon-v1.0-2026-08-15.md` — the controlled lexicon (planned; not yet present)
+- `cohort-provenance-ledger-2026-08-15.md` — claim provenance (planned; not yet present)
+- `cohort-canonical-curriculum-template-2026-08-15.md` — the template this curriculum instantiates (planned; not yet present)
 - `cohort-canonical-curriculum-governance-v0.2-2026-12-21.md` — co-prerequisite curriculum
 - `hummbl-io/agents/rules/bus-protocol.md` — canonical source BUS-001
 - `hummbl-io/agents/rules/bus-lexicon.md` — canonical source BUS-002

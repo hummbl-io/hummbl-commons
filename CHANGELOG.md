@@ -29,6 +29,9 @@ and versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
   while retaining its founder-mode corpus as a labeled historical case study.
 - Labeled retired `founder-mode` and `.claude/rules` references as historical
   and mapped them to current `hummbl-io/agents` sources.
+- Swept the Bus and Governance module bodies so historical-case-study modules
+  no longer carry inline `[Status: Current]` tags.
+- Removed the internal bus file path from the public Bus canon.
 - Moved `docs/AUDIT-2026-08-23.md` to `docs/audits/`.
 
 ### Fixed

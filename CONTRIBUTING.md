@@ -20,6 +20,9 @@ Thanks for helping improve the HUMMBL cohort curriculum canons.
    python scripts/docs_header_lint.py $(find . -name '*.md' -not -path './docs/README.md')
    ```
 
+   The `$(find …)` form requires bash or git-bash. On PowerShell, enumerate
+   the Markdown files and pass them explicitly.
+
 4. Open a pull request with a clear description and link any related issues.
 
 ## Canon changes

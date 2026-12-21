@@ -50,15 +50,16 @@ communication (Bus protocol) or the measurement of agent quality
 
 ## 2. Status semantics
 
-Every claim in this curriculum is tagged with one of five statuses:
+Every claim in this curriculum is tagged with one of six statuses:
 
 - **Current:** Already implemented in the fleet (cite the implementing ADR/spec)
 - **Legacy:** Inherited from a source domain without modification
 - **Candidate:** Proposed but not yet validated
 - **External:** Attributed to a third-party source (cite the source)
 - **Unresolved:** Available evidence cannot support the claim
+- **Historical case study:** Retained for education from a retired source; not live doctrine
 
-Claims are tagged inline: `[Status: Current]`, `[Status: Candidate]`, etc.
+Claims are tagged inline: `[Status: Current]`, `[Status: Candidate]`, `[Status: Historical case study]`, etc.
 
 ---
 
@@ -85,9 +86,9 @@ A member who has mastered this knowledge area can:
 4. **Reproduce the amendment process** — explain the full path from proposal to ratified constitutional amendment `[Status: Current]`
 5. **Explain the trust hierarchy** — name the trust levels, which agents hold which, and how trust is earned (not assigned by capability) `[Status: Current]`
 6. **Reproduce the agent onboarding gates** — list the 6 gates in order and explain what each prevents `[Status: Current]`
-7. **Reproduce the fleet peer-review consensus model** — explain the 2-axis matrix, the 7 core principles, and when consensus is required vs advisory `[Status: Current]`
-8. **Explain the governance topology** — what the 30 surfaces, 12 domains, and ~80 lanes are, and how drift is managed `[Status: Current]`
-9. **Reproduce the operator-team improvement loop** — the 3 loops (daily, session, weekly), the 5 admission gates, and the anti-patterns `[Status: Current]`
+7. **Analyze the fleet peer-review consensus model as a historical case study** — explain the 2-axis matrix, the 7 core principles, and how the live cross-check protocol supersedes it `[Status: Historical case study]`
+8. **Explain the governance topology as a historical case study** — what the 30 surfaces, 12 domains, and ~80 lanes were, and how drift was managed `[Status: Historical case study]`
+9. **Analyze the operator-team improvement loop as a historical case study** — the 3 loops (daily, session, weekly), the 5 admission gates, and the anti-patterns `[Status: Historical case study]`
 10. **Identify recursive governance patterns** — explain how guardrails learn from failures and how feedback drives governance evolution `[Status: Candidate — depends on ADR-FM-039 which is proposed, not accepted]`
 
 **Candidate-status objectives** (pending validation, not yet canonical):
@@ -221,8 +222,13 @@ Breaking changes bump the constitution's version (SemVer) and trigger a fleet re
 
 ### Module 2: KRINEIA Receipt Manifest and Chain Governance
 
-**Status:** Current
+**Status:** Historical case study (source retired; live equivalents listed in §5)
 **Sources:** GOV-002 (KRINEIA.md), GOV-007 (ADR-GOV-001)
+**Live equivalent:** `hummbl-io/agents/rules/claim-honesty-protocol.md` and `rules/hummbl-primitives.md`
+
+> This module teaches the retired KRINEIA design as a case study. The live
+> receipt and evidence machinery is the claim-honesty protocol and the
+> hummbl-primitives rule; where they disagree, the live rules win.
 **Learning objectives covered:** 2, 3
 
 **Key concepts:**
@@ -236,7 +242,7 @@ in tamper-evident governance. It defines:
 - **Genesis policy**: `repo_bootstrap` — genesis receipt has `prev_hash` = 64 ASCII zeros
 - **Trust-root mode**: `deployment_asserted` — a separate observer process writes the chain; the observed agent has no write path. This satisfies Invariant 5 by process boundary.
 
-**Operators** (what can be done to the chain) `[Status: Current]`:
+**Operators** (what can be done to the chain) `[Status: Historical case study]`:
 
 | Allowed | Forbidden |
 |---|---|
@@ -246,27 +252,27 @@ in tamper-evident governance. It defines:
 | | summarize_and_replace |
 | | score_and_train |
 
-**Boundaries** `[Status: Current]`:
+**Boundaries** `[Status: Historical case study]`:
 - `no_reward_path_self_reference: true` — the reward path cannot reference itself
 - `external_analysis_only: true` — only external analysis is allowed
 - `observed_agent_may_write_receipts: false` — the agent being observed cannot write its own receipts
 - `receipts_may_train_agents: false` — receipts cannot be used to train agents
 
-**Verification** `[Status: Current]`:
+**Verification** `[Status: Historical case study]`:
 - Validator: external
 - Required before merge: false
 - Required before release: true
 
-**Triple-anchored receipt format** (ADR-GOV-001) `[Status: Current]`:
+**Triple-anchored receipt format** (ADR-GOV-001) `[Status: Historical case study]`:
 
 The receipt format binds to three transports:
 1. **MCP** envelope for agent-tool ecosystem interop
 2. **C2PA** content credentials for AI-output provenance (EU Art. 50)
 3. **Sigstore** attestation chain for tamper-evident signing
 
-**Critical distinction** `[Status: Current]`: Receipts OBSERVE, they do not CONSTRAINT. Constraint lives in provider RLHF, system-prompt enforcement, network-layer gating, and runtime kill-switches. Receipts certify provenance, not goal-alignment. A receipt-correct output may still be wrong, harmful, biased, or hallucinated.
+**Critical distinction** `[Status: Historical case study]`: Receipts OBSERVE, they do not CONSTRAINT. Constraint lives in provider RLHF, system-prompt enforcement, network-layer gating, and runtime kill-switches. Receipts certify provenance, not goal-alignment. A receipt-correct output may still be wrong, harmful, biased, or hallucinated.
 
-**Decision-subject standing** `[Status: Current]`: Receipts represent decisions; decisions affect humans. The receipt confers standing to challenge — it provides the evidence chain a decision-subject would need to contest the decision under EU AI Act Art. 50, GDPR Art. 22, or analogous frameworks.
+**Decision-subject standing** `[Status: Historical case study]`: Receipts represent decisions; decisions affect humans. The receipt confers standing to challenge — it provides the evidence chain a decision-subject would need to contest the decision under EU AI Act Art. 50, GDPR Art. 22, or analogous frameworks.
 
 **Self-check questions:**
 1. Explain the trust-root mode `deployment_asserted`. Why does it satisfy Invariant 5?
@@ -344,19 +350,24 @@ New agent surfaces must pass 6 gates:
 
 ### Module 4: Fleet Peer-Review Consensus
 
-**Status:** Current
+**Status:** Historical case study (source retired; live equivalent is the cross-check protocol)
 **Sources:** GOV-009 (ADR-GOV-008)
+**Live equivalent:** `hummbl-io/agents/rules/cross-check-protocol.md`
+
+> This module teaches the retired consensus design as a case study. The live
+> peer-review machinery is the cross-check protocol; where the two disagree,
+> the cross-check protocol wins.
 **Learning objectives covered:** 7
 
 **Key concepts:**
 
-**The problem with single-model fan-out** `[Status: Current]`: The `poly-agent` skill dispatches N≥5 lanes within a single session, each role-prompted as a different analytical lens. All lanes share the same model, runtime, context window, and knowledge base. This produces **framing diversity** (5 ways of looking at a problem) but not **epistemic diversity** (5 genuinely independent assessments). Epistemically, it is one model wearing 5 hats.
+**The problem with single-model fan-out** `[Status: Historical case study]`: The `poly-agent` skill dispatches N≥5 lanes within a single session, each role-prompted as a different analytical lens. All lanes share the same model, runtime, context window, and knowledge base. This produces **framing diversity** (5 ways of looking at a problem) but not **epistemic diversity** (5 genuinely independent assessments). Epistemically, it is one model wearing 5 hats.
 
-**The 2-axis matrix** `[Status: Current]`:
+**The 2-axis matrix** `[Status: Historical case study]`:
 - **Axis 1 — Agents (bus roster)**: operator-owned source of truth is `hummbl-io/agents/ROSTER.md`. The `Consensus eligible` field is the identity gate.
 - **Axis 2 — Machines**: canonical topology source is `hummbl-io/agents/rules/machine-roster.md`. Each cell is a distinct agent-runtime-machine combination.
 
-**7 core principles** `[Status: Current]`:
+**7 core principles** `[Status: Historical case study]`:
 
 1. **Genuine independence**: each reviewer cell runs in a separate runtime on a separate machine. No shared context window, no shared session.
 2. **Model diversity, not role diversity**: different cells must use different underlying models. Role-playing lenses within a single model is permitted only for Tier 1 questions.
@@ -366,7 +377,7 @@ New agent surfaces must pass 6 gates:
 6. **Blind-spot hunting**: one cell's assigned role is to identify what the prompt framing missed — not to answer the question, but to question the question.
 7. **Human decision gate**: consensus output is advisory. The operator decides. Agents do not post `DECISION` unless explicitly granted authority.
 
-**Consensus eligibility** `[Status: Current]`: Not every agent is suitable for load-bearing peer review. Eligibility requires TRUSTED or MEDIUM-HIGH trust, non-dormant and non-probationary status, plus a dispatch-time route through an approved T1/T2 model. T3-FREE models are excluded from load-bearing consensus involving non-public state.
+**Consensus eligibility** `[Status: Historical case study]`: Not every agent is suitable for load-bearing peer review. Eligibility requires TRUSTED or MEDIUM-HIGH trust, non-dormant and non-probationary status, plus a dispatch-time route through an approved T1/T2 model. T3-FREE models are excluded from load-bearing consensus involving non-public state.
 
 **Self-check questions:**
 1. Explain the difference between framing diversity and epistemic diversity. Why is one model in N hats only one opinion?
@@ -378,22 +389,27 @@ New agent surfaces must pass 6 gates:
 
 ### Module 5: Governance Topology
 
-**Status:** Current
+**Status:** Historical case study (source retired; live equivalents listed in §5)
 **Sources:** GOV-008 (ADR-FM-029)
+**Live equivalent:** `hummbl-io/agents/rules/machine-roster.md` and `rules/agent-roster.md`
+
+> This module teaches the retired topology canon as a case study. The live
+> topology sources are the machine and agent rosters; where they disagree,
+> the live rosters win.
 **Learning objectives covered:** 8
 
 **Key concepts:**
 
-**The topology canon** `[Status: Current]`: The governance topology canon ratifies a single canonical reference for:
+**The topology canon** `[Status: Historical case study]`: The governance topology canon ratifies a single canonical reference for:
 - **30 governance surfaces** — the distinct surfaces where governance operates (skill system, agent roster, rule-base, bus, identity surface, etc.)
 - **12 domains × ~80 lanes** — the topic catalog organizing governance concerns
 - **Drift acknowledgements** — 10 known drift items, explicitly owned
 
-**Drift management** `[Status: Current]`: Drift is acknowledged, not denied. The topology doc makes drift visible and owned. Quarterly review (§9 of the canon) prevents re-accumulation.
+**Drift management** `[Status: Historical case study]`: Drift is acknowledged, not denied. The topology doc makes drift visible and owned. Quarterly review (§9 of the canon) prevents re-accumulation.
 
-**Live state is authoritative** `[Status: Current]`: When document and live state disagree, live state is authoritative. The document is the "what is" complement to proposals (the "what should be"). This prevents the document from becoming a fiction that diverges from reality.
+**Live state is authoritative** `[Status: Historical case study]`: When document and live state disagree, live state is authoritative. The document is the "what is" complement to proposals (the "what should be"). This prevents the document from becoming a fiction that diverges from reality.
 
-**Why auto-generation was rejected** `[Status: Current]`: Auto-generating the topology from live state would propagate drift into the doc. Manual curation forces operator review of drift items. This is a deliberate trade-off: manual effort for drift visibility.
+**Why auto-generation was rejected** `[Status: Historical case study]`: Auto-generating the topology from live state would propagate drift into the doc. Manual curation forces operator review of drift items. This is a deliberate trade-off: manual effort for drift visibility.
 
 **Self-check questions:**
 1. What are the 30 surfaces, 12 domains, and ~80 lanes? (Be able to describe the structure, not memorize all 80.)
@@ -405,15 +421,20 @@ New agent surfaces must pass 6 gates:
 
 ### Module 6: Operator Authority and the Improvement Loop
 
-**Status:** Current
+**Status:** Historical case study (source retired; live equivalents listed in §5)
 **Sources:** GOV-011 (operator-team-improvement-loop-v0.1.md)
+**Live equivalent:** `hummbl-io/agents/rules/operating-model.md` and `rules/claim-honesty-protocol.md`
+
+> This module teaches the retired improvement loop as a case study. The live
+> authority and evidence machinery is the operating model and the
+> claim-honesty protocol; where they disagree, the live rules win.
 **Learning objectives covered:** 9
 
 **Key concepts:**
 
-**Core invariant** `[Status: Current]`: Improvement requires authority, admission, and receipt. No change to instructions, docs, agent behavior, or fleet configuration is admitted without all three.
+**Core invariant** `[Status: Historical case study]`: Improvement requires authority, admission, and receipt. No change to instructions, docs, agent behavior, or fleet configuration is admitted without all three.
 
-**Three loops** `[Status: Current]`:
+**Three loops** `[Status: Historical case study]`:
 
 1. **Daily Operator Loop** (once daily):
    `state check → highest-leverage action → what not to touch → action receipt → short AAR`
@@ -424,7 +445,7 @@ New agent surfaces must pass 6 gates:
 3. **Weekly Loop** (once weekly):
    `review receipts → detect patterns → admit useful changes → update instructions → reject/defer noise`
 
-**5 admission gates** `[Status: Current]`:
+**5 admission gates** `[Status: Historical case study]`:
 
 | Gate | Pass condition |
 |---|---|
@@ -434,7 +455,7 @@ New agent surfaces must pass 6 gates:
 | G-REVERSIBILITY | Change can be reverted if it causes regression |
 | G-NO-SILENT-CANON | Change does not silently promote candidate to canon |
 
-**Anti-patterns** `[Status: Current]`:
+**Anti-patterns** `[Status: Historical case study]`:
 - Improvement without authority — agent changes instructions without operator approval
 - Improvement without receipt — change happens but no record exists
 - Improvement without admission — change bypasses review and introduces regression
@@ -522,7 +543,7 @@ New agent surfaces must pass 6 gates:
 
 **Depends on:** None (foundational)
 **Depended on by:** Bus protocol (Phase 1 — co-prerequisite, shares the coordination bus concept), CLP, Eval, Security, Skills, Agents, Infrastructure, Cost, Epistemics, Output (all 10 other knowledge areas depend on Governance)
-**Related fleet docs:** All ADR-GOV-* files, MULTI_AGENT.md, CONSTITUTION.md, KRINEIA.md
+**Related fleet docs:** `hummbl-io/agents/rules/operating-model.md`, `rules/cross-check-protocol.md`, `ROSTER.md`, `rules/agent-roster.md`, `rules/machine-roster.md`, `rules/claim-honesty-protocol.md`; historical founder-mode artifacts are listed in §5
 **Related curricula:** Bus protocol (Phase 1 — shares the coordination bus concept), Skills (Phase 3 — shares the promotion gates concept)
 
 ---
