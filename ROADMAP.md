@@ -22,10 +22,11 @@ commons.
 
 - Two DRAFT v0.1 canons: **Bus Protocol** and **Governance**.
 - `README.md` and `SECURITY.md` are present.
-- License files are present but **licensing is unresolved**: the root
-  `LICENSE` conflicts with the dual MIT OR Apache-2.0 files.
+- Licensing is **resolved**: the root `LICENSE` points to the dual
+  MIT OR Apache-2.0 license files (PR #4, 2026-12-17).
 - One open docs-audit issue (#2, 2026-12-15) records
-  public-documentation findings.
+  public-documentation findings; its license finding is already
+  resolved by PR #4.
 - Governance scaffolding (`AGENTS.md`, `CONTRIBUTING.md`, `CODEOWNERS`,
   `.github/`) is absent.
 
@@ -36,13 +37,11 @@ commons.
 **Focus:** Close the open docs audit and bring the two existing canons to a
 stable, current state.
 
-- Resolve every finding in issue #2: license alignment, stale organization
+- Resolve every remaining finding in issue #2: stale organization
   references, machine-specific paths, Gitea/founder-mode references, and
-  formatting.
-- Make the license decision explicit: either promote dual MIT OR Apache-2.0
-  as authoritative and replace the root `LICENSE`, or retain the proprietary
-  license and remove the dual-license files. Update `README.md` and
-  `SECURITY.md` to match.
+  formatting. The license finding is already resolved by PR #4 and needs
+  no further action beyond keeping `README.md` and `SECURITY.md` aligned
+  with the dual MIT OR Apache-2.0 ruling.
 - Add `AGENTS.md` and `CONTRIBUTING.md`; defer `CODEOWNERS` and `.github/`
   to Milestone 4 because there is no CI yet.
 - Add the companion documents the canons reference but the repo lacks:
@@ -63,7 +62,8 @@ stable, current state.
 
 **Acceptance criteria**
 
-- Issue #2 is closed with each finding fixed or explicitly dispositioned.
+- Issue #2 is closed with each finding fixed or explicitly dispositioned;
+  the license finding is recorded as already resolved by PR #4.
 - Each remediation PR links back to issue #2 and the relevant parent
   trackers in `hummbl-io/agents` (#2707, #2711, #2712).
 - Both canons are bumped to v0.2 and cite only current canonical sources.
