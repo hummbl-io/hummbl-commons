@@ -198,3 +198,13 @@ source; cite this repository only.
   list was updated; the branch-triage note now records the branch's
   local-only location; and the header-lint instructions now exclude the
   generated `docs/README.md` index.
+- **2026-12-21** — Vendored `docs-layout-check.py` and
+  `docs_header_lint.py` from `hummbl-io/agents` so the docs workflow is
+  self-contained and does not clone a private repository; added
+  least-privilege workflow permissions and a `.gitignore` for Python
+  bytecode.
+- **2026-12-21** — Finished the historical-case-study sweep: added the
+  status to both canons' vocabularies, retagged Bus Module 6 and Governance
+  Modules 2, 4, 5, and 6 with live-equivalent pointers, removed the
+  internal bus file path from the public Bus canon, and marked the missing
+  companion cohort documents as planned.
