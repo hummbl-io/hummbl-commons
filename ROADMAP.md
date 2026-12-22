@@ -1,6 +1,7 @@
 # HUMMBL Commons Roadmap
 
 **Status:** Draft
+**Date:** 2026-12-21
 **Milestone:** M0 — planning
 **Owner:** Operator + coronal-lead
 **Source of truth:** this document
@@ -20,15 +21,22 @@ commons.
 
 ## Current state (M0)
 
-- Two DRAFT v0.1 canons: **Bus Protocol** and **Governance**.
-- `README.md` and `SECURITY.md` are present.
+- Two current DRAFT v0.2 canons: **Bus Protocol** and **Governance**.
+  The Bus canon cites live `hummbl-io/agents` rules; the Governance canon
+  retains its founder-mode corpus as a labeled historical case study with a
+  live-source map. The v0.1 files are retained as superseded provenance.
+- `README.md`, `SECURITY.md`, `ROADMAP.md`, and `CHANGELOG.md` are present.
 - Licensing is **resolved**: the root `LICENSE` points to the dual
   MIT OR Apache-2.0 license files (PR #4, 2026-12-17).
-- One open docs-audit issue (#2, 2026-12-15) records
-  public-documentation findings; its license finding is already
-  resolved by PR #4.
-- Governance scaffolding (`AGENTS.md`, `CONTRIBUTING.md`, `CODEOWNERS`,
-  `.github/`) is absent.
+- Governance scaffolding is present: `AGENTS.md`, `CONTRIBUTING.md`,
+  `CODEOWNERS`, and a docs CI workflow.
+- The docs layout check reports zero violations, and `docs/README.md`
+  is generated.
+- One open docs-audit issue (#2, 2026-12-15) remains; its license finding
+  is already resolved by PR #4, and the remaining findings are addressed
+  in the current remediation branch.
+- A branch triage note records the `feat/agy/cloudflare-pages-publishing`
+  static-site branch as a Milestone 4 salvage candidate.
 
 ---
 
@@ -42,13 +50,14 @@ stable, current state.
   formatting. The license finding is already resolved by PR #4 and needs
   no further action beyond keeping `README.md` and `SECURITY.md` aligned
   with the dual MIT OR Apache-2.0 ruling.
-- Add `AGENTS.md` and `CONTRIBUTING.md`; defer `CODEOWNERS` and `.github/`
-  to Milestone 4 because there is no CI yet.
+- Add `AGENTS.md` and `CONTRIBUTING.md`; keep `CODEOWNERS` and the
+  `.github/` docs workflow in sync as CI grows.
 - Add the companion documents the canons reference but the repo lacks:
   cohort doctrine and provenance ledger.
 - Formalize the document-level status ladder (Draft → Candidate → Current →
-  Superseded) and the change-control procedure; claim-level `[Status: ...]`
-  tagging inside canons is already defined and unchanged.
+  Superseded → Historical case study) and the change-control procedure;
+  claim-level `[Status: ...]` tagging inside canons is already defined and
+  extended with the Historical case study status.
 - Pin the canon version-bump mechanism: a bump creates a new dated file and
   retains the superseded file; a current-pointer file (for example
   `bus-protocol.md`) references the active version. Start `CHANGELOG.md`
@@ -56,9 +65,10 @@ stable, current state.
 - Add `ROADMAP.md` to `.docs-layout.json` `root_allow` with a dated note;
   this file is a top-level strategic planning document, not a classed
   report.
-- Generate `docs/README.md` (currently missing) by running
-  `hummbl-io/agents/scripts/docs-layout-check.py --apply` from a fleet
-  checkout; do not vendor the script into this repo.
+- Regenerate `docs/README.md` after documentation changes by running
+  `scripts/docs-layout-check.py --apply` from the repository root; the
+  stdlib checker scripts are vendored from `hummbl-io/agents` for CI
+  portability and kept in sync with upstream.
 
 **Acceptance criteria**
 
@@ -167,3 +177,34 @@ cross-check by an independent peer, operator ratification, and versioned
 promotion. Superseded versions are retained for provenance. The retired
 `hummbl-commons/hummbl-commons` twin in the separate organization is not a
 source; cite this repository only.
+
+---
+
+## Progress log
+
+- **2026-12-21** — Milestone 1 remediation branch opened: both canons bumped
+  to v0.2 with current canonical source references; v0.1 files marked
+  superseded with pointers; `AGENTS.md`, `CONTRIBUTING.md`, `CODEOWNERS`,
+  and a docs CI workflow added; `CHANGELOG.md` started at 0.2.0;
+  `docs/README.md` generated; the 2026-08-23 audit moved to `docs/audits/`;
+  and the static-site branch triage recorded.
+- **2026-12-21** — Independent peer review (devin) rejected the first head.
+  Remediation: Bus source table consolidated to four live
+  `hummbl-io/agents` rules; Module 6 marked a historical case study;
+  Governance canon gained a live-source map and an explicit
+  historical-case-study scope note; the trust table was updated to the
+  current all-TRUSTED roster; the DECISION doctrine was corrected to
+  operator-only with the consensus path marked designed-inert; the host
+  list was updated; the branch-triage note now records the branch's
+  local-only location; and the header-lint instructions now exclude the
+  generated `docs/README.md` index.
+- **2026-12-21** — Vendored `docs-layout-check.py` and
+  `docs_header_lint.py` from `hummbl-io/agents` so the docs workflow is
+  self-contained and does not clone a foreign repository; added
+  least-privilege workflow permissions and a `.gitignore` for Python
+  bytecode.
+- **2026-12-21** — Finished the historical-case-study sweep: added the
+  status to both canons' vocabularies, retagged Bus Module 6 and Governance
+  Modules 2, 4, 5, and 6 with live-equivalent pointers, removed the
+  internal bus file path from the public Bus canon, and marked the missing
+  companion cohort documents as planned.

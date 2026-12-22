@@ -1,3 +1,9 @@
+---
+owner: operator
+date: 2026-12-21
+status: active
+---
+
 # Security Policy
 
 ## Reporting a Vulnerability
